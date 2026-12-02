@@ -26,6 +26,8 @@ The current portfolio includes:
   Turn-based spatial puzzle board game. Build landscapes with stacked tokens on hex grids, create animal habitats, and score points through strategic placement.
 - **Ito** (`projects/gaming/ito`)  
   Cooperative number guessing game. Players describe secret numbers using themes without revealing values. Great for family game night over video call.
+- **Momo Seek** (https://ngnnah.github.io/momo-seek/, code at https://github.com/ngnnah/momo-seek)  
+  Hidden-object game: find one thing in a crowd on Codex-drawn Osaka scenes. Same board number, same board on every phone, for playing over a call.
 - **Nanja Monja** (`projects/gaming/nanja-monja`)  
   Real-time multiplayer memory card game where players create funny names for quirky creatures.
 - **Codenames** (`projects/gaming/codenames`)  
