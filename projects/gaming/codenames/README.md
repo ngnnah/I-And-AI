@@ -1,5 +1,7 @@
 # Codenames
 
+<img src="images/signal-fires.webp" alt="Painted signal fires on hilltops passing a message" width="640">
+
 **Multiplayer word-guessing game** — Teams compete to identify agents using one-word clues. Real-time Firebase sync.
 
 **Live:** https://ngnnah.github.io/I-And-AI/projects/gaming/codenames/

@@ -1,5 +1,7 @@
 # Pokemon Math World
 
+<img src="images/trail-map.webp" alt="A painted trail map winding through a Pokémon world" width="640">
+
 A progressive math learning game for elementary students. Three difficulty levels take players from simple addition through multiplication, division, and word problems.
 
 **Live Demo**: https://ngnnah.github.io/I-And-AI/projects/pokemon-math-world/
