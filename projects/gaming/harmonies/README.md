@@ -1,5 +1,7 @@
 # Harmonies — Solo Board Game
 
+<img src="images/hex-valley.webp" alt="A painted valley of hexagon tiles with habitats and animals" width="640">
+
 **Version:** v6.1.0 (HTML/CSS/JS)
 **Status:** ✅ Playable · mechanics verified against the real game · auto-save resume
 **Live:** https://ngnnah.github.io/I-And-AI/projects/gaming/harmonies/

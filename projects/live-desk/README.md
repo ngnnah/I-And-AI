@@ -1,5 +1,7 @@
 # Live desk
 
+<img src="images/caravans.webp" alt="A painted caravan of wagons, one for each session" width="640">
+
 My Claude Code setup, on trial since 21 Oct 2026. macOS and the VS Code extension.
 
 ## What
