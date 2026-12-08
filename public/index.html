@@ -353,9 +353,10 @@
     /* each item: its words, then a row of buttons (open it, then its code); the item itself is not a link */
     .list li { position: relative; }
     .list .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .list li.art > .card .links { margin-right: -72px; } /* buttons may sit over the art; only the words keep clear of it */
     .list .btn {
       display: inline-flex; align-items: center; justify-content: center;
-      min-height: 32px; min-width: 60px; padding: 0 14px;
+      min-height: 32px; min-width: 56px; padding: 0 12px; white-space: nowrap;
       font-size: 0.84rem; font-weight: 600; color: var(--strong);
       background: var(--pill); border: 1px solid rgb(var(--acc) / 0.5); border-radius: 999px;
       transition: background-color 0.15s, border-color 0.15s;
@@ -381,7 +382,7 @@
     .icon-ownshelf { --icon: url("/images/art/own-shelf-icon.webp"); --field: linear-gradient(135deg, #f6edd9, #e3ebd6); }
     .icon-momo { --icon: url("/images/art/momo-images-icon.webp"); --field: linear-gradient(135deg, #fbf6b3, #d7ecf5); }
     @media (max-width: 640px) {
-      .list .btn { min-height: 44px; min-width: 64px; }
+      .list .btn { min-height: 44px; min-width: 56px; }
       .list li.art > .card, .list li.art > .card:hover { background-image: linear-gradient(rgb(var(--wash) / 0.84), rgb(var(--wash) / 0.84)), var(--art); }
     }
     .key { color: var(--mute); font-size: 0.85rem; margin: 0 0 8px 4px; }
