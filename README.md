@@ -39,6 +39,8 @@ The current portfolio includes:
   Static TODO app that stores tasks in a user-owned GitHub repo through the Contents API. Zero backend required.
 - **Live desk** (`projects/live-desk`)  
   Claude Code workflow: each session keeps one markdown file with a Status block and a log of every reply, answered inline in MarkText.
+- **own-shelf** (https://ngnnah.github.io/own-shelf/, code at https://github.com/ngnnah/own-shelf)  
+  Reading app: a bookshelf of PDFs, articles, web links and Kindle notes, with highlights, notes and export. Syncs through Firebase, or stays on one device.
 - **PR Spotlight** (`public/projects/pr-spotlight`)  
   Picture-book deck: every merged PR gets a picture of the people behind it and a lesson from its diff. Code: https://github.com/ngnnah/pr-spotlight
 
