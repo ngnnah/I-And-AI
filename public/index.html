@@ -343,33 +343,31 @@
     .group h2 span { font-size: 0.85rem; letter-spacing: 0; text-transform: none; font-weight: 500; color: var(--mute); }
     .list { list-style: none; background: var(--card); border: 1px solid var(--edge); border-radius: 14px; overflow: hidden; }
     .list li + li { border-top: 1px solid var(--line); }
-    .list a { display: block; padding: 12px 16px 13px; transition: background-color 0.15s; }
-    .list a:hover { background: rgb(var(--acc) / 0.08); }
-    .list a:hover b { color: var(--accent); }
+    .list .card { padding: 12px 16px 13px; }
+    .list li.art > .card, .list li.icon > .card { padding-right: 88px; } /* keep words off the art and the icon */
     .list b { display: flex; align-items: baseline; gap: 6px; font-size: 1.02rem; color: var(--strong); }
     .list .star { color: var(--gold); font-size: 0.8em; }
-    .list .ext { margin-left: auto; font-size: 0.78rem; font-weight: 500; color: var(--mute); white-space: nowrap; }
     .list p { color: var(--dim); font-size: 0.9rem; line-height: 1.45; margin-top: 2px; }
     .list small { display: block; color: var(--mute); font-size: 0.78rem; margin-top: 5px; }
 
-    /* each item: the card link plus a separate small Code/App link on its right */
+    /* each item: its words, then a row of buttons (open it, then its code); the item itself is not a link */
     .list li { position: relative; }
-    .list li > a.card { padding-right: 84px; }
-    .list a.code {
-      position: absolute; top: 10px; right: 12px; z-index: 2;
+    .list .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .list .btn {
       display: inline-flex; align-items: center; justify-content: center;
-      min-height: 30px; min-width: 52px; padding: 0 12px;
-      font-size: 0.82rem; font-weight: 600; color: var(--strong);
+      min-height: 32px; min-width: 60px; padding: 0 14px;
+      font-size: 0.84rem; font-weight: 600; color: var(--strong);
       background: var(--pill); border: 1px solid rgb(var(--acc) / 0.5); border-radius: 999px;
       transition: background-color 0.15s, border-color 0.15s;
     }
-    .list a.code:hover { background: var(--pill-hover); border-color: var(--accent); }
-    .list a.code:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .list .btn.go { background: var(--accent); border-color: var(--accent); color: var(--pill); }
+    .list .btn:hover { background: var(--pill-hover); border-color: var(--accent); color: var(--strong); }
+    .list .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     /* card art made for these projects (the home site's /images/art/), under a page-coloured scrim */
     /* text sits on the left 72% under a 0.84 wash (worst-case contrast of the card copy over the art: 5.3:1, light and dark); the art shows through on the right */
-    .list li.art > a.card { background: linear-gradient(90deg, rgb(var(--wash) / 0.84) 0, rgb(var(--wash) / 0.84) 72%, rgb(var(--wash) / 0.4) 100%), var(--art) var(--x, 50%) 50% / cover no-repeat; }
-    .list li.art > a.card:hover { background: linear-gradient(90deg, rgb(var(--wash) / 0.78) 0, rgb(var(--wash) / 0.78) 72%, rgb(var(--wash) / 0.3) 100%), var(--art) var(--x, 50%) 50% / cover no-repeat; }
-    .list li.art small, .list li.art .ext { color: var(--dim); }
+    .list li.art > .card { background: linear-gradient(90deg, rgb(var(--wash) / 0.84) 0, rgb(var(--wash) / 0.84) 72%, rgb(var(--wash) / 0.4) 100%), var(--art) var(--x, 50%) 50% / cover no-repeat; }
+    .list li.art > .card:hover { background: linear-gradient(90deg, rgb(var(--wash) / 0.78) 0, rgb(var(--wash) / 0.78) 72%, rgb(var(--wash) / 0.3) 100%), var(--art) var(--x, 50%) 50% / cover no-repeat; }
+    .list li.art small { color: var(--dim); }
     .art-codenames { --art: url("/images/art/signal-fires.webp"); --x: 18%; }
     .art-harmonies { --art: url("/images/art/hex-valley.webp"); --x: 50%; }
     .art-pokemon { --art: url("/images/art/trail-map.webp"); --x: 50%; }
@@ -377,15 +375,14 @@
     .art-prspot { --art: url("/images/art/pr-spotlight.webp"); --x: 88%; }
     @media (prefers-reduced-motion: reduce) { .art-prspot { --art: url("/images/art/pr-spotlight-still.webp"); } }
     /* apps with no painted art: their own icon at the bottom right, over a field of the icon's colours under the same scrim */
-    .list li.icon > a.card { background: var(--icon) right 14px bottom 12px / 64px no-repeat, linear-gradient(90deg, rgb(var(--wash) / 0.84) 0, rgb(var(--wash) / 0.84) 72%, rgb(var(--wash) / 0.4) 100%), var(--field); }
-    .list li.icon > a.card:hover { background: var(--icon) right 14px bottom 12px / 64px no-repeat, linear-gradient(90deg, rgb(var(--wash) / 0.78) 0, rgb(var(--wash) / 0.78) 72%, rgb(var(--wash) / 0.3) 100%), var(--field); }
-    .list li.icon small, .list li.icon .ext { color: var(--dim); }
+    .list li.icon > .card { background: var(--icon) right 14px bottom 12px / 64px no-repeat, linear-gradient(90deg, rgb(var(--wash) / 0.84) 0, rgb(var(--wash) / 0.84) 72%, rgb(var(--wash) / 0.4) 100%), var(--field); }
+    .list li.icon > .card:hover { background: var(--icon) right 14px bottom 12px / 64px no-repeat, linear-gradient(90deg, rgb(var(--wash) / 0.78) 0, rgb(var(--wash) / 0.78) 72%, rgb(var(--wash) / 0.3) 100%), var(--field); }
+    .list li.icon small { color: var(--dim); }
     .icon-ownshelf { --icon: url("/images/art/own-shelf-icon.webp"); --field: linear-gradient(135deg, #f6edd9, #e3ebd6); }
     .icon-momo { --icon: url("/images/art/momo-images-icon.webp"); --field: linear-gradient(135deg, #fbf6b3, #d7ecf5); }
     @media (max-width: 640px) {
-      .list li > a.card { padding-right: 76px; }
-      .list a.code { top: 6px; right: 6px; min-height: 44px; min-width: 56px; }
-      .list li.art > a.card, .list li.art > a.card:hover { background-image: linear-gradient(rgb(var(--wash) / 0.84), rgb(var(--wash) / 0.84)), var(--art); }
+      .list .btn { min-height: 44px; min-width: 64px; }
+      .list li.art > .card, .list li.art > .card:hover { background-image: linear-gradient(rgb(var(--wash) / 0.84), rgb(var(--wash) / 0.84)), var(--art); }
     }
     .key { color: var(--mute); font-size: 0.85rem; margin: 0 0 8px 4px; }
     .key .star { color: var(--gold); }
@@ -429,7 +426,7 @@
       .intro h1 { font-size: 2rem; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .list a, .topbar nav a, .pin, .map img.map-night, .road::before, .road::after { transition: none; }
+      .list .btn, .topbar nav a, .pin, .map img.map-night, .road::before, .road::after { transition: none; }
       .pin:hover { transform: translate(-50%, -54%); }
       .topbar { transition: none; }
       [data-season="holiday"] .topbar::after { animation: none; }
@@ -507,101 +504,102 @@
       <section class="group" id="games" aria-labelledby="games-h">
         <h2 id="games-h">Games <span>6</span></h2>
         <ul class="list">
-          <li><a class="card" href="https://ngnnah.github.io/2026/12/02/momo-seek.html">
-            <b>Momo Seek <span class="ext">↗ post</span></b>
+          <li><div class="card">
+            <b>Momo Seek</b>
             <p>Find one thing in a crowd: Momo's green sock in Osaka Castle Park, a sea turtle in the aquarium</p>
             <small>Hidden object · same board on every phone, over a call</small>
-          </a>
-          <a class="code" href="https://github.com/ngnnah/momo-seek" aria-label="Code for Momo Seek">Code</a></li>
-          <li class="art art-codenames"><a class="card" href="projects/gaming/codenames/">
+            <div class="links"><a class="btn go" href="https://ngnnah.github.io/momo-seek/">Play</a><a class="btn" href="https://ngnnah.github.io/2026/12/02/momo-seek.html">Post</a><a class="btn" href="https://github.com/ngnnah/momo-seek" aria-label="Code for Momo Seek">Code</a></div>
+          </div></li>
+          <li class="art art-codenames"><div class="card">
             <b>Codenames <span class="star">★</span></b>
             <p>The board game without the box: play in one room or remotely, nothing to set up</p>
             <small>Multiplayer · words, pictures, your own images, Duet</small>
-          </a>
-          <a class="code" href="https://github.com/ngnnah/I-And-AI/tree/main/projects/gaming/codenames" aria-label="Code for Codenames">Code</a></li>
-          <li class="art art-harmonies"><a class="card" href="projects/gaming/harmonies/">
+            <div class="links"><a class="btn go" href="projects/gaming/codenames/">Play</a><a class="btn" href="https://github.com/ngnnah/I-And-AI/tree/main/projects/gaming/codenames" aria-label="Code for Codenames">Code</a></div>
+          </div></li>
+          <li class="art art-harmonies"><div class="card">
             <b>Harmonies <span class="star">★</span></b>
             <p>Stack coloured tokens on a hex board to grow habitats and earn suns</p>
             <small>Solo · saves as you go</small>
-          </a>
-          <a class="code" href="https://github.com/ngnnah/I-And-AI/tree/main/projects/gaming/harmonies" aria-label="Code for Harmonies">Code</a></li>
-          <li><a class="card" href="projects/gaming/ito/">
+            <div class="links"><a class="btn go" href="projects/gaming/harmonies/">Play</a><a class="btn" href="https://github.com/ngnnah/I-And-AI/tree/main/projects/gaming/harmonies" aria-label="Code for Harmonies">Code</a></div>
+          </div></li>
+          <li><div class="card">
             <b>Ito</b>
             <p>Describe a secret number through a theme, then line up the table without saying a digit</p>
             <small>Co-op · over a video call</small>
-          </a>
-          <a class="code" href="https://github.com/ngnnah/I-And-AI/tree/main/projects/gaming/ito" aria-label="Code for Ito">Code</a></li>
-          <li><a class="card" href="projects/gaming/high-society/">
+            <div class="links"><a class="btn go" href="projects/gaming/ito/">Play</a><a class="btn" href="https://github.com/ngnnah/I-And-AI/tree/main/projects/gaming/ito" aria-label="Code for Ito">Code</a></div>
+          </div></li>
+          <li><div class="card">
             <b>High Society</b>
             <p>Reiner Knizia's bidding game: buy luxury, but the poorest player is out</p>
             <small>3–5 players · bidding</small>
-          </a>
-          <a class="code" href="https://github.com/ngnnah/I-And-AI/tree/main/projects/gaming/high-society" aria-label="Code for High Society">Code</a></li>
-          <li><a class="card" href="projects/gaming/nanja-monja/">
+            <div class="links"><a class="btn go" href="projects/gaming/high-society/">Play</a><a class="btn" href="https://github.com/ngnnah/I-And-AI/tree/main/projects/gaming/high-society" aria-label="Code for High Society">Code</a></div>
+          </div></li>
+          <li><div class="card">
             <b>Nanja Monja</b>
             <p>Name strange creatures, then race to shout the name when one comes back</p>
             <small>Multiplayer · memory</small>
-          </a>
-          <a class="code" href="https://github.com/ngnnah/I-And-AI/tree/main/projects/gaming/nanja-monja" aria-label="Code for Nanja Monja">Code</a></li>
+            <div class="links"><a class="btn go" href="projects/gaming/nanja-monja/">Play</a><a class="btn" href="https://github.com/ngnnah/I-And-AI/tree/main/projects/gaming/nanja-monja" aria-label="Code for Nanja Monja">Code</a></div>
+          </div></li>
         </ul>
       </section>
 
       <section class="group" id="learning" aria-labelledby="learning-h">
         <h2 id="learning-h">Learning <span>2</span></h2>
         <ul class="list">
-          <li class="art art-pokemon"><a class="card" href="projects/pokemon-math-world/">
+          <li class="art art-pokemon"><div class="card">
             <b>Pokémon Math World <span class="star">★</span></b>
             <p>Three tracks, from adding to 100 to word problems, with 40+ Pokémon and saved progress</p>
             <small>Grade 1–2</small>
-          </a>
-          <a class="code" href="https://github.com/ngnnah/I-And-AI/tree/main/projects/pokemon-math-world" aria-label="Code for Pokémon Math World">Code</a></li>
-          <li><a class="card" href="projects/iron-academy/">
+            <div class="links"><a class="btn go" href="projects/pokemon-math-world/">Play</a><a class="btn" href="https://github.com/ngnnah/I-And-AI/tree/main/projects/pokemon-math-world" aria-label="Code for Pokémon Math World">Code</a></div>
+          </div></li>
+          <li><div class="card">
             <b>Iron Academy</b>
             <p>Grade 5–6 maths through Tony Stark's origin story, plus SAT words</p>
             <small>Grade 5–6</small>
-          </a>
-          <a class="code" href="https://github.com/ngnnah/I-And-AI/tree/main/projects/iron-academy" aria-label="Code for Iron Academy">Code</a></li>
+            <div class="links"><a class="btn go" href="projects/iron-academy/">Play</a><a class="btn" href="https://github.com/ngnnah/I-And-AI/tree/main/projects/iron-academy" aria-label="Code for Iron Academy">Code</a></div>
+          </div></li>
         </ul>
       </section>
 
       <section class="group" id="tools" aria-labelledby="tools-h">
         <h2 id="tools-h">Tools <span>6</span></h2>
         <ul class="list">
-          <li class="icon icon-ownshelf"><a class="card" href="https://ngnnah.github.io/own-shelf/">
-            <b>own-shelf <span class="star">★</span> <span class="ext">↗ app</span></b>
+          <li class="icon icon-ownshelf"><div class="card">
+            <b>own-shelf <span class="star">★</span></b>
             <p>My digital brain: everything I read and note, online or on paper, on one shelf</p>
             <small>Reading and notes · try it with no account</small>
-          </a>
-          <a class="code" href="https://github.com/ngnnah/own-shelf" aria-label="Code for own-shelf">Code</a></li>
-          <li class="art art-prspot"><a class="card" href="https://ngnnah.github.io/2026/11/24/pr-spotlight.html">
-            <b>PR Spotlight <span class="star">★</span> <span class="ext">↗ post</span></b>
+            <div class="links"><a class="btn go" href="https://ngnnah.github.io/own-shelf/">App</a><a class="btn" href="https://github.com/ngnnah/own-shelf" aria-label="Code for own-shelf">Code</a></div>
+          </div></li>
+          <li class="art art-prspot"><div class="card">
+            <b>PR Spotlight <span class="star">★</span></b>
             <p>A picture for every merged PR, with a lesson from its diff; reviewers are the stars</p>
             <small>Code review · MIT code to clone</small>
-          </a>
-          <a class="code" href="https://github.com/ngnnah/pr-spotlight" aria-label="Code for PR Spotlight">Code</a></li>
-          <li><a class="card" href="https://ngnnah.github.io/stickers/">
-            <b>Stickers <span class="ext">↗ gallery</span></b>
+            <div class="links"><a class="btn go" href="https://ngnnah.github.io/2026/11/24/pr-spotlight.html">Post</a><a class="btn" href="https://github.com/ngnnah/pr-spotlight" aria-label="Code for PR Spotlight">Code</a></div>
+          </div></li>
+          <li><div class="card">
+            <b>Stickers</b>
             <p>180 painted stickers of me, six a day in my home page's margins, holiday ones until January</p>
             <small>Image generation · search by sheet</small>
-          </a>
-          <a class="code" href="https://github.com/ngnnah/ngnnah.github.io/blob/main/stickers.html" aria-label="Code for Stickers">Code</a></li>
-          <li class="icon icon-momo"><a class="card" href="https://ngnnah.github.io/2026/12/08/momo-images.html">
-            <b>Momo-Images <span class="ext">↗ post</span></b>
+            <div class="links"><a class="btn go" href="https://ngnnah.github.io/stickers/">Gallery</a><a class="btn" href="https://github.com/ngnnah/ngnnah.github.io/blob/main/stickers.html" aria-label="Code for Stickers">Code</a></div>
+          </div></li>
+          <li class="icon icon-momo"><div class="card">
+            <b>Momo-Images</b>
             <p>My image gen workshop: Claude writes the prompts, Codex draws, I rate, then iterate</p>
             <small>Image generation · private app, public paintings</small>
-          </a></li>
-          <li class="art art-livedesk"><a class="card" href="projects/live-desk/setup/">
+            <div class="links"><a class="btn go" href="https://ngnnah.github.io/2026/12/08/momo-images.html">Post</a></div>
+          </div></li>
+          <li class="art art-livedesk"><div class="card">
             <b>Live desk <span class="star">★</span></b>
             <p>One live page for each coding-agent session; one button copies the setup prompt</p>
             <small>Coding agents · setup page</small>
-          </a>
-          <a class="code" href="https://github.com/ngnnah/I-And-AI/tree/main/public/projects/live-desk/setup" aria-label="Code for Live desk">Code</a></li>
-          <li><a class="card" href="projects/live-desk/">
+            <div class="links"><a class="btn go" href="projects/live-desk/setup/">Setup</a><a class="btn" href="https://github.com/ngnnah/I-And-AI/tree/main/public/projects/live-desk/setup" aria-label="Code for Live desk">Code</a></div>
+          </div></li>
+          <li><div class="card">
             <b>The &gt;&gt; Director</b>
             <p>A picture-book deck about running many Claude Code sessions at once</p>
             <small>Deck</small>
-          </a>
-          <a class="code" href="https://github.com/ngnnah/I-And-AI/blob/main/projects/live-desk/director-deck.html" aria-label="Code for The &gt;&gt; Director">Code</a></li>
+            <div class="links"><a class="btn go" href="projects/live-desk/">Deck</a><a class="btn" href="https://github.com/ngnnah/I-And-AI/blob/main/projects/live-desk/director-deck.html" aria-label="Code for The &gt;&gt; Director">Code</a></div>
+          </div></li>
         </ul>
       </section>
     </div>
