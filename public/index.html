@@ -344,6 +344,10 @@
     .list { list-style: none; background: var(--card); border: 1px solid var(--edge); border-radius: 14px; overflow: hidden; }
     .list li + li { border-top: 1px solid var(--line); }
     .list .card { padding: 12px 16px 13px; }
+    /* a link to one item (#own-shelf, from the home page's cards) lands below the sticky bar and marks the item for a moment */
+    .list li { scroll-margin-top: 84px; }
+    .list li:target > .card { box-shadow: inset 4px 0 0 var(--accent); animation: lit 2.4s ease-out; }
+    @keyframes lit { from { background-color: rgb(var(--acc) / 0.22); } }
     .list li.art > .card, .list li.icon > .card { padding-right: 88px; } /* keep words off the art and the icon */
     .list b { display: flex; align-items: baseline; gap: 6px; font-size: 1.02rem; color: var(--strong); }
     .list .star { color: var(--gold); font-size: 0.8em; }
@@ -433,6 +437,7 @@
       [data-season="holiday"] .topbar::after { animation: none; }
       html { scroll-behavior: auto; }
       .glow { animation: none; opacity: 0.4; }
+      .list li:target > .card { animation: none; }
       .needle { transition: none; }
       .needle svg { animation: none; }
       .section-head, .intro h1, .group h2 { transition: none; }
@@ -505,37 +510,37 @@
       <section class="group" id="games" aria-labelledby="games-h">
         <h2 id="games-h">Games <span>6</span></h2>
         <ul class="list">
-          <li><div class="card">
+          <li id="momo-seek"><div class="card">
             <b>Momo Seek</b>
             <p>Find one thing in a crowd: Momo's green sock in Osaka Castle Park, a sea turtle in the aquarium</p>
             <small>Hidden object · same board on every phone, over a call</small>
             <div class="links"><a class="btn go" href="https://ngnnah.github.io/momo-seek/">Play</a><a class="btn" href="https://ngnnah.github.io/2026/12/02/momo-seek.html">Post</a><a class="btn" href="https://github.com/ngnnah/momo-seek" aria-label="Code for Momo Seek">Code</a></div>
           </div></li>
-          <li class="art art-codenames"><div class="card">
+          <li id="codenames" class="art art-codenames"><div class="card">
             <b>Codenames <span class="star">★</span></b>
             <p>The board game without the box: play in one room or remotely, nothing to set up</p>
             <small>Multiplayer · words, pictures, your own images, Duet</small>
             <div class="links"><a class="btn go" href="projects/gaming/codenames/">Play</a><a class="btn" href="https://github.com/ngnnah/I-And-AI/tree/main/projects/gaming/codenames" aria-label="Code for Codenames">Code</a></div>
           </div></li>
-          <li class="art art-harmonies"><div class="card">
+          <li id="harmonies" class="art art-harmonies"><div class="card">
             <b>Harmonies <span class="star">★</span></b>
             <p>Stack coloured tokens on a hex board to grow habitats and earn suns</p>
             <small>Solo · saves as you go</small>
             <div class="links"><a class="btn go" href="projects/gaming/harmonies/">Play</a><a class="btn" href="https://github.com/ngnnah/I-And-AI/tree/main/projects/gaming/harmonies" aria-label="Code for Harmonies">Code</a></div>
           </div></li>
-          <li><div class="card">
+          <li id="ito"><div class="card">
             <b>Ito</b>
             <p>Describe a secret number through a theme, then line up the table without saying a digit</p>
             <small>Co-op · over a video call</small>
             <div class="links"><a class="btn go" href="projects/gaming/ito/">Play</a><a class="btn" href="https://github.com/ngnnah/I-And-AI/tree/main/projects/gaming/ito" aria-label="Code for Ito">Code</a></div>
           </div></li>
-          <li><div class="card">
+          <li id="high-society"><div class="card">
             <b>High Society</b>
             <p>Reiner Knizia's bidding game: buy luxury, but the poorest player is out</p>
             <small>3–5 players · bidding</small>
             <div class="links"><a class="btn go" href="projects/gaming/high-society/">Play</a><a class="btn" href="https://github.com/ngnnah/I-And-AI/tree/main/projects/gaming/high-society" aria-label="Code for High Society">Code</a></div>
           </div></li>
-          <li><div class="card">
+          <li id="nanja-monja"><div class="card">
             <b>Nanja Monja</b>
             <p>Name strange creatures, then race to shout the name when one comes back</p>
             <small>Multiplayer · memory</small>
@@ -547,13 +552,13 @@
       <section class="group" id="learning" aria-labelledby="learning-h">
         <h2 id="learning-h">Learning <span>2</span></h2>
         <ul class="list">
-          <li class="art art-pokemon"><div class="card">
+          <li id="pokemon-math-world" class="art art-pokemon"><div class="card">
             <b>Pokémon Math World <span class="star">★</span></b>
             <p>Three tracks, from adding to 100 to word problems, with 40+ Pokémon and saved progress</p>
             <small>Grade 1–2</small>
             <div class="links"><a class="btn go" href="projects/pokemon-math-world/">Play</a><a class="btn" href="https://github.com/ngnnah/I-And-AI/tree/main/projects/pokemon-math-world" aria-label="Code for Pokémon Math World">Code</a></div>
           </div></li>
-          <li><div class="card">
+          <li id="iron-academy"><div class="card">
             <b>Iron Academy</b>
             <p>Grade 5–6 maths through Tony Stark's origin story, plus SAT words</p>
             <small>Grade 5–6</small>
@@ -565,31 +570,31 @@
       <section class="group" id="tools" aria-labelledby="tools-h">
         <h2 id="tools-h">Tools <span>5</span></h2>
         <ul class="list">
-          <li class="icon icon-ownshelf"><div class="card">
+          <li id="own-shelf" class="icon icon-ownshelf"><div class="card">
             <b>own-shelf <span class="star">★</span></b>
             <p>My digital brain: everything I read and note, online or on paper, on one shelf</p>
             <small>Reading and notes · try it with no account</small>
             <div class="links"><a class="btn go" href="https://ngnnah.github.io/own-shelf/">App</a><a class="btn" href="https://github.com/ngnnah/own-shelf" aria-label="Code for own-shelf">Code</a></div>
           </div></li>
-          <li class="art art-prspot"><div class="card">
+          <li id="pr-spotlight" class="art art-prspot"><div class="card">
             <b>PR Spotlight <span class="star">★</span></b>
             <p>A picture for every merged PR, with a lesson from its diff; reviewers are the stars</p>
             <small>Code review · MIT code to clone</small>
             <div class="links"><a class="btn go" href="https://ngnnah.github.io/2026/11/24/pr-spotlight.html">Post</a><a class="btn" href="https://github.com/ngnnah/pr-spotlight" aria-label="Code for PR Spotlight">Code</a></div>
           </div></li>
-          <li class="icon icon-momo"><div class="card">
+          <li id="momo-images" class="icon icon-momo"><div class="card">
             <b>Momo-Images <span class="star">★</span></b>
             <p>My image gen workshop: Claude writes the prompts, Codex draws, I rate, then iterate</p>
             <small>Image generation · private app, public paintings</small>
             <div class="links"><a class="btn go" href="https://ngnnah.github.io/2026/12/08/momo-images.html">Post</a></div>
           </div></li>
-          <li class="art art-livedesk"><div class="card">
+          <li id="live-desk" class="art art-livedesk"><div class="card">
             <b>Live desk <span class="star">★</span></b>
             <p>One live page for each coding-agent session; one button copies the setup prompt, and The &gt;&gt; Director, a picture-book deck, tells the story</p>
             <small>Coding agents · setup page and deck</small>
             <div class="links"><a class="btn go" href="projects/live-desk/setup/">Setup</a><a class="btn" href="projects/live-desk/">Deck</a><a class="btn" href="https://github.com/ngnnah/I-And-AI/tree/main/projects/live-desk" aria-label="Code for Live desk">Code</a></div>
           </div></li>
-          <li><div class="card">
+          <li id="stickers"><div class="card">
             <b>Stickers</b>
             <p>180 painted stickers of me, six a day in my home page's margins, holiday ones until January</p>
             <small>Image generation · search by sheet</small>
